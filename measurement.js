@@ -114,19 +114,36 @@
   }
 
   if (form) {
-    function showChoices() {
+    const details = document.querySelector('#cookie-details');
+    const more = document.querySelector('#cookie-more');
+    const saveButton = form.querySelector('[value="save"]');
+
+    function showDetails(expanded) {
+      details.hidden = !expanded;
+      more.hidden = expanded;
+      more.setAttribute('aria-expanded', String(expanded));
+      saveButton.hidden = !expanded;
+      if (expanded) form.elements.analytics.focus();
+    }
+
+    function showChoices(expanded) {
       form.elements.analytics.checked = !!choices?.analytics;
       form.elements.marketing.checked = !!choices?.marketing;
       form.hidden = false;
+      showDetails(expanded);
     }
     settings.hidden = false;
-    settings.addEventListener('click', () => { showChoices(); form.elements.analytics.focus(); });
+    more.addEventListener('click', () => showDetails(true));
+    settings.addEventListener('click', () => showChoices(true));
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const reject = event.submitter?.value === 'reject';
-      save(!reject && form.elements.analytics.checked, !reject && form.elements.marketing.checked);
+      switch (event.submitter?.value) {
+        case 'accept': save(true, true); break;
+        case 'reject': save(false, false); break;
+        case 'save': save(form.elements.analytics.checked, form.elements.marketing.checked); break;
+      }
     });
-    if (!choices) showChoices();
+    if (!choices) showChoices(false);
   }
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) location.reload();
