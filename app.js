@@ -106,6 +106,7 @@ diagnosisForm.addEventListener('submit', async event => {
   diagnosisForm.hidden = true;
   document.querySelector('#signup-heading').hidden = true;
   success.hidden = false;
+  document.dispatchEvent(new Event('uktelecom:signup-saved'));
   const heading = document.querySelector('#free-diagnosis-title');
   diagnosisDialog.setAttribute('aria-labelledby', heading.id);
   heading.focus();

@@ -1,0 +1,158 @@
+(() => {
+  'use strict';
+  // Reports belong exclusively to the public UK Telecom site.
+  if (!['myuktelecom.com', 'www.myuktelecom.com'].includes(location.hostname)) return;
+  if (!['/', '/index.html', '/prices', '/prices/', '/prices/index.html'].includes(location.pathname)) return;
+  const measurementId = 'G-4K58QCD72P';
+  const pixelId = '3039433646410398';
+  const storageKey = 'uktelecom-cookie-choices-v1';
+  const form = document.querySelector('#cookie-choices');
+  const settings = document.querySelector('#cookie-settings');
+  const directPriceLink = document.querySelector('[data-price-handoff]');
+  let googleStarted = false;
+  let metaStarted = false;
+
+  function readChoices() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(storageKey));
+      if (typeof choice?.analytics === 'boolean' && typeof choice?.marketing === 'boolean'
+          && choice.expires > Date.now()) return choice;
+    } catch {}
+    return null;
+  }
+
+  let choices = readChoices();
+  function loadScript(src) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = src;
+    document.head.append(script);
+  }
+
+  // Only campaign identifiers are allowed in measured landing URLs.
+  function safeQuery(search) {
+    return [...search].every(([key, value]) =>
+      /^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid|gbraid|wbraid)$/.test(key)
+      && /^[A-Za-z0-9_.~ -]{1,250}$/.test(value)
+      && !/(?:^|\D)0\d{9,10}(?:$|\D)/.test(value));
+  }
+
+  function startAllowedTags() {
+    const url = new URL(location.href);
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    if (choices?.analytics && !googleStarted) {
+      googleStarted = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied'});
+      gtag('js', new Date());
+      gtag('config', measurementId, {
+        page_location: url.origin + url.pathname + (safeQuery(url.searchParams) ? url.search : ''),
+        page_referrer: referrer?.origin || '',
+        allow_google_signals: false, allow_ad_personalization_signals: false
+      });
+      loadScript('https://www.googletagmanager.com/gtag/js?id=' + measurementId);
+    }
+    // Meta reads the document URL itself. Skip pages with unexpected URL data.
+    if (choices?.marketing && !metaStarted && safeQuery(url.searchParams)
+        && /^($|#(home|repairs|visit))$/.test(url.hash)
+        && (!referrer || safeQuery(referrer.searchParams))) {
+      metaStarted = true;
+      const fbq = window.fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      };
+      window._fbq = fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+      fbq('set', 'autoConfig', false, pixelId);
+      fbq('init', pixelId);
+      fbq('trackSingle', pixelId, 'PageView');
+      loadScript('https://connect.facebook.net/en_US/fbevents.js');
+    }
+  }
+
+  function track(gaEvent, metaEvent, source) {
+    if (choices?.analytics && googleStarted) {
+      gtag('event', gaEvent, {send_to:measurementId, contact_source:source});
+    }
+    if (choices?.marketing && metaStarted) {
+      fbq('trackSingle', pixelId, metaEvent, {content_name:source});
+    }
+  }
+
+  function clearCookies(pattern) {
+    for (const entry of document.cookie.split(';')) {
+      const name = entry.trim().split('=')[0];
+      if (!pattern.test(name)) continue;
+      for (const domain of ['', '; Domain=' + location.hostname, '; Domain=myuktelecom.com']) {
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + domain;
+      }
+    }
+  }
+
+  function save(analytics, marketing) {
+    const revokeGoogle = googleStarted && !analytics;
+    const revokeMeta = metaStarted && !marketing;
+    choices = {analytics, marketing, expires: Date.now() + 180 * 86400000};
+    try { localStorage.setItem(storageKey, JSON.stringify(choices)); } catch {}
+    form.hidden = true;
+    if (revokeGoogle) {
+      window['ga-disable-' + measurementId] = true;
+      clearCookies(/^_ga(?:_|$)/);
+    }
+    if (revokeMeta) {
+      fbq('consent', 'revoke');
+      clearCookies(/^_fb[pc]$/);
+    }
+    if (revokeGoogle || revokeMeta) { location.reload(); return; }
+    startAllowedTags();
+  }
+
+  if (form) {
+    function showChoices() {
+      form.elements.analytics.checked = !!choices?.analytics;
+      form.elements.marketing.checked = !!choices?.marketing;
+      form.hidden = false;
+    }
+    settings.hidden = false;
+    settings.addEventListener('click', () => { showChoices(); form.elements.analytics.focus(); });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const reject = event.submitter?.value === 'reject';
+      save(!reject && form.elements.analytics.checked, !reject && form.elements.marketing.checked);
+    });
+    if (!choices) showChoices();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) location.reload();
+  });
+  startAllowedTags();
+  document.addEventListener('uktelecom:signup-saved', () => {
+    if (!googleStarted && !metaStarted) return;
+    try {
+      if (sessionStorage.getItem('uktelecom-signup-counted') === '1') return;
+      sessionStorage.setItem('uktelecom-signup-counted', '1');
+    } catch {}
+    track('sign_up', 'CompleteRegistration', 'discount_popup');
+  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    if (link.hostname === 'wa.me') {
+      const source = link.closest('#signup-success') ? 'free_diagnosis'
+        : link.closest('#picker') ? 'repair_picker' : 'shop_contact';
+      track('whatsapp_click', 'Contact', source);
+    } else if (link.protocol === 'tel:') {
+      track('phone_click', 'Contact', 'phone');
+    }
+  });
+  if (directPriceLink) {
+    if (googleStarted || metaStarted) track('whatsapp_handoff', 'Contact', 'direct_prices');
+    else location.replace(directPriceLink.href);
+  }
+})();
