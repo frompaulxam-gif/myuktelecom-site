@@ -70,10 +70,9 @@ if(modelContext?.registerTool){
  register({name:'get_repair_catalogue',description:'Read available phone models and repairs in the UK Telecom picker.',inputSchema:{type:'object',properties:{brand:{type:'string',enum:['Apple','Samsung','Google']}},additionalProperties:false},annotations:{readOnlyHint:true},execute:input=>{if(input?.brand&&!['Apple','Samsung','Google'].includes(input.brand))throw Error('Unknown brand');return state.models.filter(m=>!input?.brand||m.brand===input.brand).map(m=>({id:m.id,brand:m.brand,name:m.name,repairs:m.repairs.map(r=>({id:r.id,name:definitions[r.id]?.[0],screenOptions:r.options?.map(({id,name})=>({id,name}))}))}))}});
  register({name:'stage_repair_enquiry',description:'Select a phone and repairs in the visible picker. Does not open WhatsApp or send a message.',inputSchema:{type:'object',properties:{modelId:{type:'string'},repairIds:{type:'array',items:{type:'string'}},diagnosis:{type:'boolean'}},required:['modelId','repairIds'],additionalProperties:false},execute:input=>{const m=state.models.find(m=>m.id===input?.modelId);if(!m||!Array.isArray(input.repairIds)||input.repairIds.some(id=>!m.repairs.some(r=>r.id===id)))throw Error('Choose a listed model and valid repair IDs');state.model=m;state.brand=m.brand;state.screenOption=null;state.selected=new Set(input.repairIds);state.diagnosis=!!input.diagnosis;render();return{model:m.name,repairs:[...state.selected],whatsappLink:document.querySelector('.book-button').getAttribute('href')}}});
 }
-// Offer a free diagnosis once per browser-tab session, five seconds after arrival.
+// Offer the diagnosis discount once per browser-tab session, five seconds after arrival.
 const diagnosisDialog=document.querySelector('#diagnosis-dialog');
 const diagnosisForm=document.querySelector('#diagnosis-form');
-function diagnosisEnquiry(name,phone,email){return `Hi UK Telecom, I'd like a diagnosis for my phone.\n\nName: ${name.trim()}\nPhone: ${phone.trim()}\nEmail: ${email.trim()}\n\nPlease let me know when I can bring it in.`}
 let diagnosisPreviouslyShown=false;
 try{diagnosisPreviouslyShown=sessionStorage.getItem('uktelecom-diagnosis-shown')==='1'}catch{}
 if(!diagnosisPreviouslyShown)setTimeout(function showDiagnosis(){
@@ -83,7 +82,36 @@ if(!diagnosisPreviouslyShown)setTimeout(function showDiagnosis(){
 },5000);
 diagnosisDialog.querySelector('.diagnosis-close').onclick=()=>diagnosisDialog.close();
 diagnosisDialog.addEventListener('click',e=>{if(e.target===diagnosisDialog){const r=diagnosisDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)diagnosisDialog.close()}});
-diagnosisForm.addEventListener('submit',()=>{
- document.querySelector('#diagnosis-message').value=diagnosisEnquiry(document.querySelector('#diagnosis-name').value,document.querySelector('#diagnosis-phone').value,document.querySelector('#diagnosis-email').value);
- diagnosisDialog.close();
+diagnosisForm.addEventListener('submit', async event => {
+ event.preventDefault();
+ const button = diagnosisForm.querySelector('button[type="submit"]');
+ if (button.disabled) return;
+ const error = diagnosisForm.querySelector('.signup-error');
+ error.hidden = true;
+ button.disabled = true;
+ button.textContent = 'Signing up…';
+ try {
+  const response = await fetch(diagnosisForm.action, {
+   method: 'POST',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(Object.fromEntries(new FormData(diagnosisForm))),
+   signal: AbortSignal.timeout(15000)
+  });
+  const result = await response.json();
+  if (!response.ok || result.saved !== true) {
+   throw new Error(response.status === 400 ? 'Please check your name, email and phone number.' : '');
+  }
+  const success = document.querySelector('#signup-success');
+  diagnosisForm.reset();
+  diagnosisForm.hidden = true;
+  document.querySelector('#diagnosis-intro').hidden = true;
+  success.hidden = false;
+  success.querySelector('a').focus();
+ } catch (failure) {
+  error.textContent = failure.message.startsWith('Please check') ? failure.message : 'We couldn’t save your signup. Please try again.';
+  error.hidden = false;
+ } finally {
+  button.textContent = 'Sign up';
+  button.disabled = false;
+ }
 });

@@ -227,3 +227,8 @@ html:has(.diagnosis-dialog[open]){overflow:hidden}
 html{scrollbar-gutter:stable}
 html.intro-scroll-locked{overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
 html.intro-scroll-locked body{overflow:hidden;touch-action:none}
+
+.diagnosis-dialog [hidden]{display:none}
+.diagnosis-submit:disabled{opacity:.65;cursor:wait}
+.signup-error{font-size:14px;color:#ffd0bc}
+#signup-success p{margin-bottom:18px;line-height:1.5}
