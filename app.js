@@ -54,12 +54,12 @@ function updateSummary() {
   return definitions[repair.id][0] + (option ? ' (' + option.name + ')' : '');
  });
  if (state.diagnosis) repairs.push('Other repair');
- const subject = repairs.length ? repairs.join(', ') : 'a repair';
- const message = `Hi UK Telecom, could I have a price for ${subject} on my ${model.name}?`;
+ const enquiry = `Hi UK Telecom, could I get a repair quote for my ${model.name}?`;
+ const message = repairs.length ? enquiry + '\n\n' + (repairs.length === 1 ? 'Repair: ' : 'Repairs: ') + repairs.join(', ') : enquiry;
  const summary = picker.querySelector('#summary');
  const note = state.selected.has('reset')
   ? '<p class="service-note">A device reset can erase your data. Back up your phone first. We’ll confirm the reset with you before starting.</p>' : '';
- summary.innerHTML = note + `<a class="button orange book-button" href="${whatsapp(message)}" target="_blank" rel="noopener">Enquire for a price</a>`;
+ summary.innerHTML = note + `<a class="button book-button" href="${whatsapp(message)}" target="_blank" rel="noopener">Enquire for a price</a>`;
  announce(repairs.length ? repairs.join(', ') + ' selected.' : 'Enquire on WhatsApp for a repair price.');
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{if(b.dataset.step==='brand'){state.brand=null;state.model=null;state.selected.clear()}else if(b.dataset.step==='model'){state.model=null;state.selected.clear()}render()});
