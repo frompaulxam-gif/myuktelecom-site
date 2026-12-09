@@ -202,6 +202,10 @@ html:has(.diagnosis-dialog[open]){overflow:hidden}
 .diagnosis-dialog .diagnosis-field input::placeholder{color:#a9a9ae}
 .diagnosis-submit{background:#25d366;color:#082716;border:1px solid #ffffff25;border-radius:14px;min-height:56px;margin-top:6px;gap:11px;padding:15px 13px;font-weight:700;font-size:15px;box-shadow:inset 0 1px 0 #ffffff35}
 .diagnosis-submit:hover{background:#48df80}
+#diagnosis-form .diagnosis-submit{background:#ff8238;color:#211208}
+#diagnosis-form .diagnosis-submit:hover{background:#ff9658}
+.diagnosis-prompt{font-size:15px;font-weight:600;color:#eee;margin:0 32px 9px 0}
+#diagnosis-title,#free-diagnosis-title{font-size:clamp(32px,8.5vw,44px);font-weight:750;text-wrap:balance;margin-bottom:22px}
 .whatsapp-logo{width:22px;height:22px;flex:none}
 .diagnosis-privacy{margin-top:0;font-size:10px;color:#c9c9cc}
 @media(max-width:480px){.diagnosis-dialog{padding:36px 22px 23px}.diagnosis-dialog form{gap:10px}.diagnosis-submit{font-size:14px}}

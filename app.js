@@ -104,9 +104,11 @@ diagnosisForm.addEventListener('submit', async event => {
   const success = document.querySelector('#signup-success');
   diagnosisForm.reset();
   diagnosisForm.hidden = true;
-  document.querySelector('#diagnosis-intro').hidden = true;
+  document.querySelector('#signup-heading').hidden = true;
   success.hidden = false;
-  success.querySelector('a').focus();
+  const heading = document.querySelector('#free-diagnosis-title');
+  diagnosisDialog.setAttribute('aria-labelledby', heading.id);
+  heading.focus();
  } catch (failure) {
   error.textContent = failure.message.startsWith('Please check') ? failure.message : 'We couldn’t save your signup. Please try again.';
   error.hidden = false;
