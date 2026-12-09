@@ -2,7 +2,8 @@
   'use strict';
   // Reports belong exclusively to the public UK Telecom site.
   if (!['myuktelecom.com', 'www.myuktelecom.com'].includes(location.hostname)) return;
-  if (!['/', '/index.html', '/prices', '/prices/', '/prices/index.html'].includes(location.pathname)) return;
+  const servicePage = /^\/(iphone|samsung|google-pixel)-repairs-leicester(?:\/index\.html|\/)?$/.test(location.pathname);
+  if (!servicePage && !['/', '/index.html', '/prices', '/prices/', '/prices/index.html'].includes(location.pathname)) return;
   const measurementId = 'G-4K58QCD72P';
   const pixelId = '3039433646410398';
   const storageKey = 'uktelecom-cookie-choices-v1';
@@ -57,7 +58,7 @@
     }
     // Meta reads the document URL itself. Skip pages with unexpected URL data.
     if (choices?.marketing && !metaStarted && safeQuery(url.searchParams)
-        && /^($|#(home|repairs|visit))$/.test(url.hash)
+        && /^($|#(home|repairs|visit|repairs-(iphone|samsung|google-pixel)))$/.test(url.hash)
         && (!referrer || safeQuery(referrer.searchParams))) {
       metaStarted = true;
       const fbq = window.fbq = function () {
@@ -162,8 +163,10 @@
     if (!link) return;
     if (link.hostname === 'wa.me') {
       const source = link.closest('#signup-success') ? 'free_diagnosis'
-        : link.closest('#picker') ? 'repair_picker' : 'shop_contact';
+        : link.closest('#picker') ? 'repair_picker' : servicePage ? 'repair_guide' : 'shop_contact';
       track('whatsapp_click', 'Contact', source);
+    } else if (link.hostname === 'www.google.com' && link.pathname.startsWith('/maps')) {
+      track('directions_click', 'FindLocation', servicePage ? 'repair_guide' : 'shop_visit');
     } else if (link.protocol === 'tel:') {
       track('phone_click', 'Contact', 'phone');
     }
