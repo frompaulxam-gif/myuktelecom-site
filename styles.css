@@ -238,7 +238,7 @@ html.intro-scroll-locked body{overflow:hidden;touch-action:none}
 #signup-success p{margin-bottom:18px;line-height:1.5}
 
 #cookie-settings{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:4px}
-#cookie-choices{position:fixed;z-index:1000;bottom:12px;left:12px;width:min(380px,calc(100% - 24px));max-height:75svh;overflow:auto;padding:18px;color:#181818;background:#fff;border:1px solid #ccc;border-radius:14px;box-shadow:0 4px 25px #0003}
+#cookie-choices{position:fixed;z-index:1000;bottom:12px;left:12px;width:min(380px,calc(100% - 24px));max-height:75svh;overflow:auto;padding:18px;color:#181818;background:#fff0e3;border:1px solid #e8c7ac;border-radius:14px;box-shadow:0 4px 25px #0003}
 #cookie-choices h2{font-size:20px;margin:0 0 6px}
 #cookie-choices p,#cookie-choices label{font-size:14px;line-height:1.4}
 #cookie-choices label{display:flex;align-items:center;gap:8px;margin:10px 0}
