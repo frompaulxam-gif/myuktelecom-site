@@ -2,7 +2,7 @@
   'use strict';
   // Reports belong exclusively to the public UK Telecom site.
   if (!['myuktelecom.com', 'www.myuktelecom.com'].includes(location.hostname)) return;
-  const servicePage = /^\/(iphone|samsung|google-pixel)-repairs-leicester(?:\/index\.html|\/)?$/.test(location.pathname);
+  const servicePage = /^\/(?:(?:iphone|samsung|google-pixel)-repairs|phone-(?:screen-repair|battery-replacement|charging-port-repair))-leicester(?:\/index\.html|\/)?$/.test(location.pathname);
   if (!servicePage && !['/', '/index.html', '/prices', '/prices/', '/prices/index.html'].includes(location.pathname)) return;
   const measurementId = 'G-4K58QCD72P';
   const pixelId = '3039433646410398';

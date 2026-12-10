@@ -66,7 +66,8 @@ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{if(b.dataset.
 fetch('repair-options.json?v=enquiry-1').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{state.models=d.models;
  const guideBrands={'#repairs-iphone':'Apple','#repairs-samsung':'Samsung','#repairs-google-pixel':'Google'};
  const brand=guideBrands[location.hash];
- if(brand){setBrand(brand);document.querySelector('#repairs').scrollIntoView()}else render()}).catch(()=>{picker.innerHTML=`<p class="empty">The repair list couldn’t load. <button onclick="location.reload()">Try again</button>, or <a href="${whatsapp('Hi UK Telecom, I would like to enquire about a phone repair.')}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>`;picker.setAttribute('aria-busy','false')});
+ const linkedModel=location.hash.startsWith('#model-') && state.models.find(model=>model.id===location.hash.slice(7));
+ if(linkedModel){setModel(linkedModel.id)}else if(brand){setBrand(brand);document.querySelector('#repairs').scrollIntoView()}else render()}).catch(()=>{picker.innerHTML=`<p class="empty">The repair list couldn’t load. <button onclick="location.reload()">Try again</button>, or <a href="${whatsapp('Hi UK Telecom, I would like to enquire about a phone repair.')}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>`;picker.setAttribute('aria-busy','false')});
 const modelContext=document.modelContext;
 if(modelContext?.registerTool){
  const register=tool=>{try{Promise.resolve(modelContext.registerTool(tool)).catch(()=>{})}catch{}};
