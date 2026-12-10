@@ -2,6 +2,7 @@
   'use strict';
   // Reports belong exclusively to the public UK Telecom site.
   if (!['myuktelecom.com', 'www.myuktelecom.com'].includes(location.hostname)) return;
+  const devicePage = document.body.hasAttribute('data-device-page');
   const errorPage = document.body.hasAttribute('data-error-page');
   const servicePage = document.body.classList.contains('service-page') || /^\/(?:(?:iphone|samsung|google-pixel)-repairs|phone-(?:screen-repair|battery-replacement|charging-port-repair))-leicester(?:\/index\.html|\/)?$/.test(location.pathname);
   if (!servicePage && !['/', '/index.html', '/prices', '/prices/', '/prices/index.html'].includes(location.pathname)) return;
@@ -219,12 +220,12 @@
     if (!link) return;
     if (link.hostname === 'wa.me') {
       const source = link.closest('#signup-success') ? 'free_diagnosis'
-        : link.closest('#picker') ? 'repair_picker' : servicePage ? 'repair_guide' : link.closest('.hero') ? 'home_hero' : 'shop_contact';
+        : link.closest('#picker') ? 'repair_picker' : devicePage ? 'model_detail' : servicePage ? 'repair_guide' : link.closest('.hero') ? 'home_hero' : 'shop_contact';
       track('whatsapp_click', 'Contact', source);
     } else if (link.hostname === 'www.google.com' && link.pathname.startsWith('/maps')) {
       track('directions_click', 'FindLocation', servicePage ? 'repair_guide' : 'shop_visit');
     } else if (link.protocol === 'tel:') {
-      const source = link.closest('#picker') ? 'repair_picker' : servicePage ? 'repair_guide' : link.closest('.hero') ? 'home_hero' : 'shop_visit';
+      const source = link.closest('#picker') ? 'repair_picker' : devicePage ? 'model_detail' : servicePage ? 'repair_guide' : link.closest('.hero') ? 'home_hero' : 'shop_visit';
       track('phone_click', 'Contact', source);
     }
   });

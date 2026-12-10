@@ -1,0 +1,32 @@
+#main{max-width:920px;padding-bottom:3rem}
+#main h1{margin:.6em 0 .3em;font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.04em}
+#main>p,.model-help p{max-width:64ch;line-height:1.5}
+.model-tools{margin:1.6rem 0 1rem}
+.model-tools label{display:block;font-weight:650;margin-bottom:.45rem}
+.model-tools input{width:100%;border:1px solid #736e67;border-radius:8px;font:inherit;background:white;color:#211f1b;padding:.85rem}
+.kind-filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.85rem}
+.kind-filters button{min-height:42px;padding:.55rem 1rem;border:1px solid #98938c;border-radius:8px;color:#231e17;background:transparent;font:inherit;cursor:pointer}
+.kind-filters [aria-pressed="true"]{background:#201f1d;color:white}
+#results{font-size:.9rem;color:#514a41;margin:.8rem 0}
+.model-group{border-top:1px solid #cac5bd;scroll-margin-top:1rem}
+.model-group summary{display:list-item;padding:.9rem .3rem;cursor:pointer}
+.model-group summary strong{margin-left:.3rem}
+.model-group summary small{float:right;font-variant-numeric:tabular-nums;color:#595448}
+.model-group ul{list-style:none;margin:0 0 1rem;padding:0}
+.model-group li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding:.8rem .55rem;border-top:1px solid #dfd9cf;text-decoration:none;align-items:center}
+.model-group li a:hover,.model-group li a:focus-visible{background:#eeede6}
+.model-name{font-weight:600;overflow-wrap:anywhere}
+.model-group li small{grid-column:1;color:#504c46;font-size:.85rem;overflow-wrap:anywhere}
+.next-action{grid-column:2;grid-row:1/3;color:#165a39;text-decoration:underline;font-weight:600;font-size:.88rem}
+.model-help{border-top:1px solid #cac5bd;padding:1.2rem 0}
+.model-help h2{font-size:1.4rem}
+@media(max-width:580px){.model-group li a{display:flex;align-items:flex-start;flex-direction:column;gap:.25rem}.next-action{font-size:.86rem}}
+.device-page nav{margin:.7rem 0 1.4rem;font-size:.9rem;overflow-wrap:anywhere}
+.device-page nav a,.device-page section a,.device-references a{color:#165a39;text-decoration:underline;text-underline-offset:3px}
+.device-page h1{overflow-wrap:anywhere}
+.device-page h2{font-size:1.35rem;margin-bottom:.6rem}
+.device-page section{margin:1.75rem 0}
+.device-page section p{max-width:66ch;margin:.5rem 0;line-height:1.5;overflow-wrap:anywhere}
+.device-page ul{padding-left:1.25rem}
+.device-page li{margin:.3rem 0}
+.device-faults{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.1rem .9rem;max-width:44rem}
