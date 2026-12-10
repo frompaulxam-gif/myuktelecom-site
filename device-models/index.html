@@ -1,11 +1,77 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phone, laptop and iPad model finder | UK Telecom Leicester</title><meta name="description" content="Find your iPhone, Galaxy, Pixel, MacBook or Windows laptop by name or model number and ask UK Telecom in Leicester about repair availability."><link rel="canonical" href="https://myuktelecom.com/device-models/">
-<link rel="stylesheet" href="../styles.css?v=actions1"><link rel="stylesheet" href="models.css"><script defer src="../measurement.js?v=actions1"></script><script defer src="models.js"></script></head>
-<body class="service-page"><a data-ui="link_skip_to_repair_information" class="skip" href="#main">Skip to repair information</a><header class="service-wrap service-nav"><a data-ui="link_uk_telecom" href="../">UK Telecom</a><a data-ui="link_visit_the_leicester_shop" href="../#visit">Visit the Leicester shop</a></header>
-<main id="main" class="service-wrap"><h1>Find your phone, laptop or iPad</h1><p>Choose your model to see repair options or ask the shop about parts and availability.</p>
-<p class="id-help">Some model codes cover several years or variants. Check the size, year and chip before choosing parts.</p>
-<div class="model-tools" hidden><label for="model-search">Search by name or model number</label><input id="model-search" type="search" autocomplete="off" placeholder="e.g. Galaxy S24, A2442 or ThinkPad T14">
-<div class="kind-filters" role="group" aria-label="Device type"><button type="button" data-ui="filter_all" data-kind="all" aria-pressed="true">All devices</button><button type="button" data-ui="filter_phone" data-kind="phone" aria-pressed="false">Phones</button><button type="button" data-ui="filter_laptop" data-kind="laptop" aria-pressed="false">Laptops</button><button type="button" data-ui="filter_tablet" data-kind="tablet" aria-pressed="false">iPads</button></div><p role="status" id="results"></p></div>
+<link rel="stylesheet" href="../styles.css?v=actions1"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="finder.css?v=1"><script defer src="../measurement.js?v=actions1"></script><script defer src="models.js?v=2"></script></head>
+<body class="service-page finder-page">
+<a data-ui="link_skip_to_repair_information" class="skip" href="#main">Skip to repair information</a>
+<header class="site-header finder-header">
+  <a data-ui="link_uk_telecom" class="brand" href="../" aria-label="UK Telecom home">
+    <span class="logo-crop"><img src="../assets/logo-hd.webp" alt="UK Telecom — buy, sell, repair"></span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a data-ui="finder_home_repairs" href="../#repairs">Repairs</a>
+    <a data-ui="link_visit_the_leicester_shop" href="../#visit" aria-label="Visit the Leicester shop">Find us</a>
+    <a data-ui="whatsapp_finder_header" class="header-cta" href="https://wa.me/447727209985?text=Hi%20UK%20Telecom%2C%20could%20I%20ask%20about%20a%20repair%3F" target="_blank" rel="noopener">WhatsApp us</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="finder-intro" aria-labelledby="finder-title">
+    <div class="finder-wrap finder-intro-inner">
+      <div>
+        <h1 id="finder-title">Find your phone, laptop or iPad</h1>
+        <p>Choose your model to see repair options or ask the shop about parts and availability.</p>
+        <form class="finder-search" role="search" hidden>
+          <label for="model-search">Search by name or model number</label>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="model-search" aria-describedby="model-code-help" type="search" autocomplete="off" enterkeyhint="search" placeholder="Galaxy S24, A2442, ThinkPad T14">
+          </div>
+        </form>
+      </div>
+      <img class="finder-art" src="../assets/phones.webp" alt="" width="1536" height="1024">
+    </div>
+  </section>
+  <section class="finder-wrap finder-browse" aria-labelledby="browse-title">
+    <h2 id="browse-title">Browse by device</h2>
+    <div class="finder-categories">
+      <div class="finder-category">
+        <h3>Phones</h3>
+        <div class="category-links">
+          <a data-ui="browse_iphone" href="#phone-apple">iPhone</a>
+          <a data-ui="browse_samsung" href="#phone-samsung">Samsung</a>
+          <a data-ui="browse_google_pixel" href="#phone-google">Google Pixel</a>
+        </div>
+        <a class="category-action" data-ui="browse_phones" href="#catalogue-phones">Browse all phones<span aria-hidden="true"></span></a>
+      </div>
+      <div class="finder-category">
+        <h3>iPads</h3>
+        <p>iPad, Air, mini and Pro</p>
+        <a class="category-action" data-ui="browse_ipads" href="#tablet-apple">Browse iPads<span aria-hidden="true"></span></a>
+      </div>
+      <div class="finder-category">
+        <h3>Laptops</h3>
+        <div class="category-links"><a data-ui="browse_macbook" href="#laptop-apple">MacBook</a></div>
+        <a class="category-action" data-ui="browse_laptops" href="#catalogue-laptops">Browse all laptops<span aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="finder-wrap finder-catalogue" id="model-catalogue" tabindex="-1" aria-labelledby="catalogue-title">
+    <div class="catalogue-heading">
+      <div>
+        <h2 id="catalogue-title">Find a model</h2>
+        <p class="id-help" id="model-code-help">Some model codes cover several years or variants. Check the size, year and chip before choosing parts.</p>
+      </div>
+      <div class="model-tools" hidden>
+        <div class="kind-filters" role="group" aria-label="Device type">
+          <button type="button" data-ui="filter_all" data-kind="all" aria-pressed="true">All devices</button>
+          <button type="button" data-ui="filter_phone" data-kind="phone" aria-pressed="false">Phones</button>
+          <button type="button" data-ui="filter_laptop" data-kind="laptop" aria-pressed="false">Laptops</button>
+          <button type="button" data-ui="filter_tablet" data-kind="tablet" aria-pressed="false">iPads</button>
+        </div>
+      </div>
+    </div>
+    <p role="status" id="results"></p>
+    <div id="catalogue-phones" tabindex="-1" class="catalogue-section" data-category="phone">
+      <h3>Phones</h3>
 <details id="phone-apple" class="model-group" data-kind="phone"><summary data-ui="list_phone_apple"><strong>Apple</strong> <span>phones</span><small>55</small></summary><ul>
 <li><a data-ui="device_iphone_19a355" href="iphone/"><span class="model-name">iPhone</span><span class="next-action">View model</span></a></li>
 <li><a data-ui="device_iphone_11_b014bd" href="iphone-11/"><span class="model-name">iPhone 11</span> <small>A2111 · A2221 · A2223</small><span class="next-action">View model</span></a></li>
@@ -676,6 +742,9 @@
 <li><a data-ui="device_realme_gt_7t_2bb671" href="realme-gt-7t/"><span class="model-name">realme GT 7T</span><span class="next-action">View model</span></a></li>
 <li><a data-ui="device_realme_gt_master_edit_b333b2" href="realme-gt-master-edition/"><span class="model-name">realme GT Master Edition</span><span class="next-action">View model</span></a></li>
 </ul></details>
+    </div>
+    <div id="catalogue-laptops" tabindex="-1" class="catalogue-section" data-category="laptop">
+      <h3>Laptops</h3>
 <details id="laptop-apple" class="model-group" data-kind="laptop"><summary data-ui="list_laptop_apple"><strong>Apple</strong> <span>laptops</span><small>53</small></summary><ul>
 <li><a data-ui="device_macbook_retina_12_inc_251e9d" href="macbook-retina-12-inch-2017-intel/"><span class="model-name">MacBook (Retina, 12-inch, 2017, Intel)</span> <small>A1534 · MacBook10,1</small><span class="next-action">View model</span></a></li>
 <li><a data-ui="device_macbook_retina_12_inc_5c93be" href="macbook-retina-12-inch-early-2015-intel/"><span class="model-name">MacBook (Retina, 12-inch, Early 2015, Intel)</span> <small>A1534 · MacBook8,1</small><span class="next-action">View model</span></a></li>
@@ -1116,6 +1185,9 @@
 <li><a data-ui="device_surface_pro_9_d164ea" href="microsoft-surface-pro-9/"><span class="model-name">Surface Pro 9</span> <small>2038</small><span class="next-action">View model</span></a></li>
 <li><a data-ui="device_surface_pro_x_1deb97" href="microsoft-surface-pro-x/"><span class="model-name">Surface Pro X</span> <small>2010</small><span class="next-action">View model</span></a></li>
 </ul></details>
+    </div>
+    <div id="catalogue-tablets" class="catalogue-section" data-category="tablet">
+      <h3>iPads</h3>
 <details id="tablet-apple" class="model-group" data-kind="tablet"><summary data-ui="list_tablet_apple"><strong>Apple</strong> <span>iPads</span><small>46</small></summary><ul><li><a data-ui="tablet_model_1" href="ipad-mini-a20-pro/"><span class="model-name">iPad mini (A20 Pro)</span> <small>A3595 · A3596 · A3597</small><span class="next-action">View model</span></a></li>
 <li><a data-ui="tablet_model_2" href="ipad-air-13-inch-m4/"><span class="model-name">iPad Air 13-inch (M4)</span> <small>A3461 · A3462 · A3464</small><span class="next-action">View model</span></a></li>
 <li><a data-ui="tablet_model_3" href="ipad-air-11-inch-m4/"><span class="model-name">iPad Air 11-inch (M4)</span> <small>A3459 · A3460 · A3463</small><span class="next-action">View model</span></a></li>
@@ -1163,8 +1235,13 @@
 <li><a data-ui="tablet_model_45" href="ipad-2/"><span class="model-name">iPad 2</span> <small>A1395 · A1396 · A1397</small><span class="next-action">View model</span></a></li>
 <li><a data-ui="tablet_model_46" href="ipad/"><span class="model-name">iPad</span> <small>A1219 · A1337</small><span class="next-action">View model</span></a></li>
 </ul></details>
-<div class="model-help"><h2>Can’t find your model?</h2><p>Send the name from Settings or the model code on the underside of your laptop. The shop can check it before you visit.</p><div class="service-cta"><a data-ui="whatsapp_catalogue" href="https://wa.me/447727209985?text=Hi%20UK%20Telecom%2C%20can%20you%20help%20identify%20my%20device%20and%20check%20whether%20you%20can%20repair%20it%3F%0A%0AVia%20the%20UK%20Telecom%20website" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="call-shop" data-ui="call_catalogue" href="tel:+447727209985">Call the shop</a></div></div></main>
-<footer class="service-wrap service-foot"><span>UK Telecom · Leicester</span><button type="button" id="cookie-settings" hidden>Cookie settings</button></footer><form id="cookie-choices" aria-labelledby="cookie-heading" hidden>
+    </div>
+  </section>
+  <div class="finder-help-band">
+    <div class="finder-wrap model-help" id="finder-help"><h2>Can’t find your model?</h2><p>Send the name from Settings or the model code on the underside of your laptop. The shop can check it before you visit.</p><div class="service-cta"><a data-ui="whatsapp_catalogue" href="https://wa.me/447727209985?text=Hi%20UK%20Telecom%2C%20can%20you%20help%20identify%20my%20device%20and%20check%20whether%20you%20can%20repair%20it%3F%0A%0AVia%20the%20UK%20Telecom%20website" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="call-shop" data-ui="call_catalogue" href="tel:+447727209985">Call the shop</a></div></div>
+  </div>
+</main>
+<footer class="finder-wrap service-foot"><span>UK Telecom · Leicester <a data-ui="finder_footer_visit" href="../#visit">Visit the shop</a></span><button type="button" id="cookie-settings" hidden>Cookie settings</button></footer><form id="cookie-choices" aria-labelledby="cookie-heading" hidden>
 <h2 id="cookie-heading">Cookie choices</h2>
 <p>We use optional cookies to measure visits and enquiries and to personalise advertising. Choose Learn more to manage or reject them.</p>
 <section id="cookie-details" hidden>
