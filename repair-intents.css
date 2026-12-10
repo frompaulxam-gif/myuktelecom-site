@@ -1,0 +1,35 @@
+.fault-enquiry {
+  border-top: 1px solid #cac5bd;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  scroll-margin-top: 2rem;
+}
+.fault-enquiry p, .fault-guide p { line-height: 1.55; max-width: 68ch; }
+.fault-enquiry label { display: block; font-weight: 650; margin: 1rem 0 .35rem; }
+.fault-enquiry select {
+  width: 100%;
+  max-width: 38rem;
+  min-height: 44px;
+  border: 1px solid #736e67;
+  border-radius: 8px;
+  padding: .6rem .85rem;
+  background: #fff;
+  color: #211f1b;
+  font: inherit;
+}
+.fault-enquiry a:not(.call-shop):not([data-fault-contact]), .fault-guide a, #repair-faqs details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fault-guide section { margin: 1.4rem 0; scroll-margin-top: 2rem; }
+.fault-guide h2 { font-size: 1.4rem; }
+#repair-faqs details p { max-width: 70ch; }
+.fault-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: 1rem;
+}
+.fault-jump a, .model-identity a { color: #165a39; text-decoration: underline; text-underline-offset: 3px; }
+.model-identity { margin-top: 1.25rem; }
+.model-identity p { line-height: 1.5; max-width: 66ch; }

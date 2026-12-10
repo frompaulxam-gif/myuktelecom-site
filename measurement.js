@@ -162,13 +162,23 @@
     const name = 'ui_' + control.dataset.ui + suffix;
     if (/^ui_[a-z0-9_]{1,37}$/.test(name)) gaEvent(name);
   }
+  function repairFaultEvent(prefix, code) {
+    if (/^[a-z0-9_]{1,23}$/.test(code)) gaEvent(prefix + code);
+  }
   document.addEventListener('click', event => {
     const control = event.target.closest?.('a[data-ui],button[data-ui],summary[data-ui]');
     if (control && !control.disabled) recordAction(control);
+    if (control?.matches('[data-fault-contact]') && control.dataset.repairFault) {
+      const prefix = control.protocol === 'tel:' ? 'fault_call_' : 'fault_whatsapp_';
+      repairFaultEvent(prefix, control.dataset.repairFault);
+    }
   }, true);
   document.addEventListener('change', event => {
     const control = event.target.closest?.('input[data-ui]');
     if (control) recordAction(control, control.type === 'checkbox' ? (control.checked ? '_on' : '_off') : '');
+    if (event.target.matches?.('[data-fault-enquiry] #repair-fault') && event.target.value) {
+      repairFaultEvent('fault_select_', event.target.value);
+    }
   }, true);
   let modelSearchUsed = false;
   document.addEventListener('input', event => {
