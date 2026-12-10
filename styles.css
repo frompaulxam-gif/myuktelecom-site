@@ -259,3 +259,13 @@ html.intro-scroll-locked body{overflow:hidden;touch-action:none}
 .service-intro img{max-width:225px;width:100%;height:auto;justify-self:center}.service-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}.service-cta a:first-child{display:inline-block;color:white;background:#14623e;border-radius:8px;padding:12px 18px;font-weight:bold}.service-cta a:last-child{text-decoration:underline}
 .service-body{padding-block:16px 36px}.service-body section{margin-top:28px}.service-body h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;margin-bottom:8px}.service-body address{font-style:normal;line-height:1.65}.service-foot{padding-block:20px;display:flex;justify-content:space-between;gap:15px;border-top:1px solid #d6d1cb}.service-foot button{color:inherit}
 @media(max-width:650px){.service-intro{grid-template-columns:1fr;padding-top:32px;gap:16px}.service-intro img{max-width:125px;grid-row:1;justify-self:start}.service-intro h1{font-size:40px}}
+
+/* Primary enquiry and secondary contact actions. */
+.button.primary-wa,.visit-links .primary-wa,.service-cta a[href^="https://wa.me"],.book-button[href^="https://wa.me"]{background:#14623e;color:#fff;text-decoration:none}
+.site-header a.header-cta{background:rgba(20,98,62,.88);color:white;border-color:#4c986e}
+.call-shop,.service-cta a.call-shop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;border:1px solid currentColor;border-radius:8px;font-weight:600;text-decoration:none}.summary .call-shop{margin-top:.7rem}
+.hero-bottom .call-shop{color:inherit}.hero-bottom .primary-wa{flex-shrink:0}
+.repair-guide-title{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em;margin:1.2rem 0}
+.model-table{overflow-x:auto;margin:1.2rem 0}.model-table table{border-collapse:collapse;width:100%}.model-table caption,.model-table th{text-align:left}.model-table caption{margin-bottom:.5rem;font-weight:650}.model-table th,.model-table td{padding:.55rem;border-bottom:1px solid #ccc}
+
+.screen-grade{display:grid;place-items:center;min-height:5rem;font-weight:700}
